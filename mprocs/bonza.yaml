@@ -1,0 +1,5 @@
+procs:
+  artisan:
+    shell: "php artisan serve"
+  npm:
+    shell: "npm run dev"
