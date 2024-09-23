@@ -1,11 +1,14 @@
 # nvim configuration
-ln -s -f "$PWD/nvim-config" ~/.config/nvim
+ln -sfn $PWD/nvim-config $HOME/.config/nvim
 
 # mprocs configuration (for Bonza)
-ln -s -f "$PWD/mprocs" ~/.config/mprocs
+ln -sfn $PWD/mprocs $HOME/.config/mprocs
 
 # startship configuration
-ln -s -f "$PWD/starship/starship.toml" ~/.config/starship.toml
+ln -sfn $PWD/starship/starship.toml $HOME/.config/starship.toml
 
 # kitty configuration
-ln -s -f "$PWD/kitty" ~/.config/kitty
+ln -sfn $PWD/kitty $HOME/.config/kitty
+
+# zsh aliases
+ln -sfn $PWD/zsh/.zsh_aliases $HOME/.zsh_aliases
