@@ -2,6 +2,12 @@ alias bonza="cd ~/Source/Bonza/bonza-webapp"
 
 alias bonza-nvim="cd ~/Source/Bonza/bonza-webapp && nvim ."
 
-alias bonza-dev='open -g -a "Bonza" && \
-    cd ~/Source/Bonza/bonza-webapp && \ 
-    mprocs --config ~/.config/mprocs/bonza.yaml'
+if [[ "$OSTYPE" == "darwin"* ]]; then
+    alias bonza-dev='open -g -a "Bonza" && \
+        cd ~/Source/Bonza/bonza-webapp && \ 
+        mprocs --config ~/.config/mprocs/bonza.yaml'
+elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
+    alias bonza-dev='cd ~/Source/Bonza/bonza-webapp && \ 
+        mprocs --config ~/.config/mprocs/bonza.yaml'
+fi
+
