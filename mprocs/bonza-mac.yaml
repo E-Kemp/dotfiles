@@ -1,0 +1,9 @@
+procs:
+  artisan:
+    shell: "php artisan serve"
+  npm:
+    shell: "npm run dev"
+  storybook:
+    shell: "npm run dev:storybook"
+  bonza:
+    shell: "cd /Applications/Bonza.app/Contents/MacOS && ./Bonza http://localhost:8000"

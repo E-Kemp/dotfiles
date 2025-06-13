@@ -5,9 +5,8 @@ alias bonza-nvim="cd ~/Source/Bonza/bonza-webapp && nvim ."
 alias ssh="TERM=xterm-color ssh"
 
 if [[ "$OSTYPE" == "darwin"* ]]; then
-    alias bonza-dev='open -g -a "Bonza" && \
-        cd ~/Source/Bonza/bonza-webapp && \ 
-        mprocs --config ~/.config/mprocs/bonza.yaml'
+    alias bonza-dev='cd ~/Source/Bonza/bonza-webapp && \ 
+        mprocs --config ~/.config/mprocs/bonza-mac.yaml'
 elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
     alias bonza-dev='cd ~/Source/Bonza/bonza-webapp && \ 
         mprocs --config ~/.config/mprocs/bonza.yaml'
