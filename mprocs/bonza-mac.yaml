@@ -1,7 +1,9 @@
 procs:
-  artisan:
-    shell: "php artisan serve"
-  npm:
-    shell: "pnpm -r dev"
+  watch-vite:
+    shell: "docker compose -f docker-compose.dev.yml logs -f vite"
+    stop: "SIGKILL"
+  watch-app:
+    shell: "docker compose -f docker-compose.dev.yml logs -f app"
+    stop: "SIGKILL"
   bonza:
     shell: "cd /Applications/Bonza.app/Contents/MacOS && ./Bonza http://localhost:8000"

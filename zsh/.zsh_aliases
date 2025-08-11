@@ -12,3 +12,9 @@ elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
         mprocs --config ~/.config/mprocs/bonza.yaml'
 fi
 
+alias bonza-start='cd ~/Source/Bonza/bonza-webapp && \ 
+    docker compose -f docker-compose.dev.yml up -d --build'
+
+alias bonza-stop='cd ~/Source/Bonza/bonza-webapp && \ 
+    docker compose -f docker-compose.dev.yml down -v'
+
