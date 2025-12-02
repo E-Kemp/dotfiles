@@ -6,4 +6,4 @@ procs:
     shell: "docker compose -f docker-compose.dev.yml logs -f app"
     stop: "SIGKILL"
   bonza:
-    shell: "cd /Applications/Bonza.app/Contents/MacOS && ./Bonza http://localhost:8000"
+    shell: "cd /Applications/Bonza.app/Contents/MacOS && ./Bonza http://localhost/app"

@@ -1,6 +1,6 @@
-alias bonza="cd ~/Source/Bonza/bonza-webapp"
+alias bonza="cd ~/Source/Bonza/bonza-webapp && nvm install && clear"
 
-alias bonza-nvim="cd ~/Source/Bonza/bonza-webapp && nvim ."
+alias bonza-nvim="cd ~/Source/Bonza/bonza-webapp && nvm install && nvim ."
 
 alias ssh="TERM=xterm-color ssh"
 
@@ -12,9 +12,14 @@ elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
         mprocs --config ~/.config/mprocs/bonza.yaml'
 fi
 
-alias bonza-start='cd ~/Source/Bonza/bonza-webapp && \ 
-    docker compose -f docker-compose.dev.yml up -d --build'
+alias bonza-up='cd ~/Source/Bonza/bonza-webapp && \ 
+    docker compose -f docker-compose.dev.yml up -d'
 
-alias bonza-stop='cd ~/Source/Bonza/bonza-webapp && \ 
+alias bonza-down='cd ~/Source/Bonza/bonza-webapp && \ 
     docker compose -f docker-compose.dev.yml down -v'
 
+alias bonza-start='cd ~/Source/Bonza/bonza-webapp && \ 
+    docker compose -f docker-compose.dev.yml start'
+
+alias bonza-stop='cd ~/Source/Bonza/bonza-webapp && \ 
+    docker compose -f docker-compose.dev.yml stop'
