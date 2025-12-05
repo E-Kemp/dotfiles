@@ -7,19 +7,21 @@ alias ssh="TERM=xterm-color ssh"
 if [[ "$OSTYPE" == "darwin"* ]]; then
     alias bonza-dev='cd ~/Source/Bonza/bonza-webapp && \ 
         mprocs --config ~/.config/mprocs/bonza-mac.yaml'
+    alias bonza-up='cd ~/Source/Bonza/bonza-webapp && \ 
+        docker compose -f docker-compose.dev.yml up -d'
+    alias bonza-down='cd ~/Source/Bonza/bonza-webapp && \ 
+        docker compose -f docker-compose.dev.yml down -v'
+    alias bonza-start='cd ~/Source/Bonza/bonza-webapp && \ 
+        docker compose -f docker-compose.dev.yml start'
+    alias bonza-stop='cd ~/Source/Bonza/bonza-webapp && \ 
+        docker compose -f docker-compose.dev.yml stop'
 elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
     alias bonza-dev='cd ~/Source/Bonza/bonza-webapp && \ 
         mprocs --config ~/.config/mprocs/bonza.yaml'
+    alias whipper="docker run -ti --rm --device=/dev/cdrom \
+        --mount type=bind,source=/home/elliot/.config/whipper,target=/home/worker/.config/whipper \
+        --mount type=bind,source=/home/elliot/Music,target=/output \
+        whipperteam/whipper"
 fi
 
-alias bonza-up='cd ~/Source/Bonza/bonza-webapp && \ 
-    docker compose -f docker-compose.dev.yml up -d'
 
-alias bonza-down='cd ~/Source/Bonza/bonza-webapp && \ 
-    docker compose -f docker-compose.dev.yml down -v'
-
-alias bonza-start='cd ~/Source/Bonza/bonza-webapp && \ 
-    docker compose -f docker-compose.dev.yml start'
-
-alias bonza-stop='cd ~/Source/Bonza/bonza-webapp && \ 
-    docker compose -f docker-compose.dev.yml stop'
