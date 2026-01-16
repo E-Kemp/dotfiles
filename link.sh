@@ -10,5 +10,9 @@ ln -sfn $PWD/starship/starship.toml $HOME/.config/starship.toml
 # kitty configuration
 ln -sfn $PWD/kitty $HOME/.config/kitty
 
+# tmux
+ln -sfn $PWD/tmux/.tmux.conf $HOME/.tmux.conf
+
 # zsh aliases
 ln -sfn $PWD/zsh/.zsh_aliases $HOME/.zsh_aliases
+
