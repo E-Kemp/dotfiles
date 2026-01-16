@@ -23,5 +23,3 @@ elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
         --mount type=bind,source=/home/elliot/Music,target=/output \
         whipperteam/whipper"
 fi
-
-
