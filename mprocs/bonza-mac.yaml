@@ -2,8 +2,14 @@ procs:
   watch-vite:
     shell: "docker compose -f docker-compose.dev.yml logs -f vite"
     stop: "SIGKILL"
+  watch-storybook:
+    shell: "docker compose -f docker-compose.dev.yml logs -f client-storybook"
+    stop: "SIGKILL"
   watch-app:
     shell: "docker compose -f docker-compose.dev.yml logs -f app"
+    stop: "SIGKILL"
+  watch-scheduler:
+    shell: "docker compose -f docker-compose.dev.yml logs -f scheduler"
     stop: "SIGKILL"
   bonza:
     shell: "cd /Applications/Bonza.app/Contents/MacOS && ./Bonza http://localhost/app"

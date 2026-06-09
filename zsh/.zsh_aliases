@@ -10,7 +10,7 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
     alias bonza-up='cd ~/Source/Bonza/bonza-webapp && \ 
         docker compose -f docker-compose.dev.yml up -d'
     alias bonza-down='cd ~/Source/Bonza/bonza-webapp && \ 
-        docker compose -f docker-compose.dev.yml down -v'
+        docker compose -f docker-compose.dev.yml down'
     alias bonza-start='cd ~/Source/Bonza/bonza-webapp && \ 
         docker compose -f docker-compose.dev.yml start'
     alias bonza-stop='cd ~/Source/Bonza/bonza-webapp && \ 
