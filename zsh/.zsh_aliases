@@ -1,23 +1,16 @@
-alias bonza="cd ~/Source/Bonza/bonza-webapp && nvm install && clear"
-
-alias bonza-nvim="cd ~/Source/Bonza/bonza-webapp && nvm install && nvim ."
-
 alias ssh="TERM=xterm-color ssh"
 
-if [[ "$OSTYPE" == "darwin"* ]]; then
-    alias bonza-dev='cd ~/Source/Bonza/bonza-webapp && \ 
-        mprocs --config ~/.config/mprocs/bonza-mac.yaml'
-    alias bonza-up='cd ~/Source/Bonza/bonza-webapp && \ 
-        docker compose -f docker-compose.dev.yml up -d'
-    alias bonza-down='cd ~/Source/Bonza/bonza-webapp && \ 
-        docker compose -f docker-compose.dev.yml down'
-    alias bonza-start='cd ~/Source/Bonza/bonza-webapp && \ 
-        docker compose -f docker-compose.dev.yml start'
-    alias bonza-stop='cd ~/Source/Bonza/bonza-webapp && \ 
-        docker compose -f docker-compose.dev.yml stop'
-elif [[ "$OSTYPE" == "linux-gnu"* ]]; then
-    alias bonza-dev='cd ~/Source/Bonza/bonza-webapp && \ 
-        mprocs --config ~/.config/mprocs/bonza.yaml'
+# Badger meter tmux
+alias tmuxradar="cd ~/source/radar-web-app-v3 && \
+    tmux new -d -s radar 'nvim .' && \
+    tmux select-window -t radar:0 && \
+    tmux split-window -h && \
+    tmux split-window -v && \
+    tmux select-pane -t 0 && \
+    tmux attach-session -t radar:0"
+
+# Whipper alias
+if [[ "$OSTYPE" == "linux-gnu"* ]]; then
     alias whipper="docker run -ti --rm --device=/dev/cdrom \
         --mount type=bind,source=/home/elliot/.config/whipper,target=/home/worker/.config/whipper \
         --mount type=bind,source=/home/elliot/Music,target=/output \

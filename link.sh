@@ -10,7 +10,16 @@ ln -sfn $PWD/starship/starship.toml $HOME/.config/starship.toml
 # kitty configuration
 ln -sfn $PWD/kitty $HOME/.config/kitty
 
-# tmux
+# tmux install tpm
+if [ ! -d "$HOME/.tmux/plugins/tpm" ] ; then
+    git clone https://github.com/tmux-plugins/tpm $HOME/.tmux/plugins/tpm
+fi
+
+# copy tmux plugins
+mkdir -p $HOME/.config/tmux
+ln -sfn $PWD/tmux/plugins $HOME/.config/tmux/plugins
+
+# tmux config
 ln -sfn $PWD/tmux/.tmux.conf $HOME/.tmux.conf
 
 # zsh aliases
