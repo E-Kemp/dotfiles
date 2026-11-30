@@ -249,6 +249,24 @@ install_carapace() {
     rm -f /tmp/carapace.tar.gz
 }
 
+install_awscli() {
+    if has aws; then
+        skip "aws cli" "already installed"
+        return
+    fi
+    local target
+    case "$(uname -m)" in
+        x86_64) target="x86_64" ;;
+        aarch64) target="aarch64" ;;
+        *) warn "Unsupported arch for aws cli, skipping"; return ;;
+    esac
+    step "Install" "aws cli" "official AWS CLI v2 installer"
+    retry curl -fsSL "https://awscli.amazonaws.com/awscli-exe-linux-${target}.zip" -o /tmp/awscliv2.zip
+    unzip -q -o /tmp/awscliv2.zip -d /tmp
+    sudo /tmp/aws/install --update
+    rm -rf /tmp/awscliv2.zip /tmp/aws
+}
+
 link_dotfiles() {
     step "Config" "dotfiles" "initializing submodules and symlinking configs (link.sh)"
     git config --global --add safe.directory "$REPO_ROOT"

@@ -82,7 +82,7 @@ install_pyenv() {
 
 main() {
     run_preflight
-    set_step_total 25
+    set_step_total 26
     install_apt_packages
     install_go
     install_rustup
@@ -97,6 +97,7 @@ main() {
     install_starship
     install_copilot_cli
     install_carapace
+    install_awscli
     install_zsh_plugins
     install_tpm
     link_dotfiles

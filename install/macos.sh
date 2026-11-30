@@ -57,9 +57,18 @@ install_carapace_macos() {
     brew install carapace
 }
 
+install_awscli_macos() {
+    if has aws; then
+        skip "aws cli" "already installed"
+        return
+    fi
+    step "Install" "aws cli" "via Homebrew"
+    brew install awscli
+}
+
 main() {
     run_preflight
-    set_step_total 25
+    set_step_total 26
     install_homebrew
     install_brew_packages
     install_rustup
@@ -74,6 +83,7 @@ main() {
     install_starship
     install_copilot_cli
     install_carapace_macos
+    install_awscli_macos
     install_zsh_plugins
     install_tpm
     link_dotfiles
