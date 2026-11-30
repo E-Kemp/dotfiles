@@ -12,9 +12,8 @@ NODE_VERSION="${NODE_VERSION:-26.13}"
 
 install_apt_packages() {
     step "Install" "apt base packages" "zsh, git, build toolchain, tmux, pyenv build deps"
-    export DEBIAN_FRONTEND=noninteractive
-    sudo -E apt-get update
-    sudo -E apt-get install -y \
+    sudo DEBIAN_FRONTEND=noninteractive apt-get update
+    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
         zsh git curl wget unzip ca-certificates gnupg jq \
         build-essential pkg-config libssl-dev \
         tmux \
@@ -66,8 +65,8 @@ install_docker() {
     echo \
         "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] https://download.docker.com/linux/ubuntu ${VERSION_CODENAME} stable" | \
         sudo tee /etc/apt/sources.list.d/docker.list >/dev/null
-    sudo -E apt-get update
-    sudo -E apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+    sudo DEBIAN_FRONTEND=noninteractive apt-get update
+    sudo DEBIAN_FRONTEND=noninteractive apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
     sudo usermod -aG docker "$USER"
     warn "Log out/in (or run 'newgrp docker') for the docker group change to take effect"
 }
