@@ -7,14 +7,21 @@ zsh-autosuggestions, zsh-syntax-highlighting.
 ## Install on a fresh machine
 
 ```bash
+curl -fsSL https://raw.githubusercontent.com/E-Kemp/dotfiles/main/install/bootstrap.sh | bash
+```
+
+This clones the repo to `~/.dotfiles` (or pulls/updates it if already
+present), then runs `install.sh`, which detects the OS (Linux/macOS) and
+runs the matching installer under `install/`. It installs every tool listed
+above, then symlinks the dotfiles into place.
+
+Alternatively, clone manually and run it yourself:
+
+```bash
 git clone https://github.com/E-Kemp/dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
 ./install.sh
 ```
-
-`install.sh` detects the OS (Linux/macOS) and runs the matching installer
-under `install/`. It installs every tool listed above, then symlinks the
-dotfiles into place.
 
 ## Dry run
 

@@ -3,6 +3,9 @@
 
 palette = "catppuccin_frappe"
 
+[aws]
+symbol = "☁️ "
+
 [palettes.catppuccin_frappe]
 rosewater = "#f2d5cf"
 flamingo = "#eebebe"

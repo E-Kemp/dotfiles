@@ -1,5 +1,5 @@
 eval "$(starship init zsh)"
-export STARSHIP_CONFIG="$HOME/.config/starship/starship.toml"
+export STARSHIP_CONFIG="$HOME/.config/starship.toml"
 
 autoload -Uz compinit && compinit
 
@@ -23,6 +23,10 @@ if command -v coreutils >/dev/null 2>&1; then
     done
     unset util
 fi
+
+# rust CLI tool replacements (rg, fd installed unaliased; bat/eza take over cat/ls)
+command -v bat >/dev/null 2>&1 && alias cat="bat"
+command -v eza >/dev/null 2>&1 && alias ls="eza"
 
 # nvm
 export NVM_DIR="$HOME/.nvm"

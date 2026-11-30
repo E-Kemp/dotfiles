@@ -9,6 +9,19 @@ log()  { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
 warn() { printf '\033[1;33m!!\033[0m %s\n' "$*" >&2; }
 has()  { command -v "$1" >/dev/null 2>&1; }
 
+retry() {
+    local attempt=1 max=3 delay=2
+    until "$@"; do
+        if [ "$attempt" -ge "$max" ]; then
+            return 1
+        fi
+        warn "Command failed (attempt $attempt/$max), retrying in ${delay}s: $*"
+        sleep "$delay"
+        attempt=$((attempt + 1))
+        delay=$((delay * 2))
+    done
+}
+
 # Running counter / total for step numbering (set via set_step_total in each
 # OS script's main(), before any step()/skip() calls).
 STEP_NUM=0
@@ -46,7 +59,7 @@ install_rustup() {
         return
     fi
     step "Install" "rustup/cargo" "official rustup.rs script, stable channel"
-    curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+    retry bash -c "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y"
     # shellcheck disable=SC1090
     source "$HOME/.cargo/env"
 }
@@ -60,6 +73,22 @@ install_uutils() {
     fi
     step "Install" "uutils coreutils" "Rust reimplementation of GNU coreutils, via cargo install --locked"
     cargo install --locked coreutils --features unix
+}
+
+install_rust_cli_tools() {
+    # shellcheck disable=SC1090
+    source "$HOME/.cargo/env"
+    local entry crate binary
+    for entry in "ripgrep:rg" "fd-find:fd" "bat:bat" "eza:eza"; do
+        crate="${entry%%:*}"
+        binary="${entry##*:}"
+        if has "$binary"; then
+            skip "$crate" "already installed"
+        else
+            step "Install" "$crate" "via cargo install --locked (provides $binary)"
+            cargo install --locked "$crate"
+        fi
+    done
 }
 
 install_bob_and_nvim() {
@@ -108,7 +137,7 @@ install_nvm_and_node() {
         skip "nvm" "already at latest ($current_tag)"
     else
         step "Install" "nvm" "$nvm_tag (current: ${current_tag:-none})"
-        curl -o- "https://raw.githubusercontent.com/nvm-sh/nvm/${nvm_tag}/install.sh" | bash
+        retry bash -c "curl -o- \"https://raw.githubusercontent.com/nvm-sh/nvm/${nvm_tag}/install.sh\" | bash"
     fi
     # shellcheck disable=SC1090
     \. "$NVM_DIR/nvm.sh"
@@ -129,7 +158,7 @@ install_bun() {
         return
     fi
     step "Install" "bun" "official bun.sh install script"
-    curl -fsSL https://bun.sh/install | bash
+    retry bash -c "curl -fsSL https://bun.sh/install | bash"
 }
 
 install_pnpm() {
@@ -139,7 +168,7 @@ install_pnpm() {
         return
     fi
     step "Install" "pnpm" "official get.pnpm.io install script"
-    curl -fsSL https://get.pnpm.io/install.sh | sh -
+    retry bash -c "curl -fsSL https://get.pnpm.io/install.sh | sh -"
 }
 
 install_starship() {
@@ -148,7 +177,23 @@ install_starship() {
     else
         step "Install" "starship" "official starship.rs install script"
     fi
-    curl -sS https://starship.rs/install.sh | sh -s -- -y
+    retry bash -c "curl -sS https://starship.rs/install.sh | sh -s -- -y"
+}
+
+install_copilot_cli() {
+    if has copilot; then
+        step "Update" "copilot cli" "already installed, updating to latest"
+        copilot update
+    else
+        step "Install" "copilot cli" "official gh.io install script"
+        # Put ~/.local/bin on PATH first so the installer's own
+        # `command -v copilot` check succeeds post-install and it skips its
+        # interactive "add to PATH?" prompt (.zshrc already adds this dir).
+        export PATH="$HOME/.local/bin:$PATH"
+        retry bash -c "curl -fsSL https://gh.io/copilot-install | bash"
+    fi
+    step "Config" "copilot cli" "setting theme to high-contrast"
+    copilot config theme high-contrast
 }
 
 install_tpm() {
@@ -192,7 +237,7 @@ install_carapace() {
     filename="$(jq -r --arg a "linux_${goarch}.tar.gz" '[.assets[] | select(.name | endswith($a))][0].name' <<< "$release_json")"
     expected="$(jq -r --arg f "$filename" '[.assets[] | select(.name==$f)][0].digest' <<< "$release_json" | sed 's/^sha256://')"
     step "Install" "carapace" "$filename, sha256-verified (completion engine)"
-    curl -fsSL "https://github.com/carapace-sh/carapace-bin/releases/latest/download/${filename}" -o /tmp/carapace.tar.gz
+    retry curl -fsSL "https://github.com/carapace-sh/carapace-bin/releases/latest/download/${filename}" -o /tmp/carapace.tar.gz
     sha256="$(sha256sum /tmp/carapace.tar.gz | awk '{print $1}')"
     if [ "$sha256" != "$expected" ]; then
         rm -f /tmp/carapace.tar.gz

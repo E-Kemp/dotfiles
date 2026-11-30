@@ -59,11 +59,12 @@ install_carapace_macos() {
 
 main() {
     run_preflight
-    set_step_total 19
+    set_step_total 25
     install_homebrew
     install_brew_packages
     install_rustup
     install_uutils
+    install_rust_cli_tools
     install_bob_and_nvim
     install_nvm_and_node "$NODE_VERSION"
     install_orbstack
@@ -71,6 +72,7 @@ main() {
     install_bun
     install_pnpm
     install_starship
+    install_copilot_cli
     install_carapace_macos
     install_zsh_plugins
     install_tpm

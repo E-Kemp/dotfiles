@@ -40,7 +40,7 @@ install_go() {
         <<< "$release_json")"
     expected="$(jq -r --arg f "$filename" '[.[].files[] | select(.filename==$f)][0].sha256' <<< "$release_json")"
     step "Install" "go" "$filename, sha256-verified against go.dev"
-    curl -fsSL "https://go.dev/dl/${filename}" -o /tmp/go.tar.gz
+    retry curl -fsSL "https://go.dev/dl/${filename}" -o /tmp/go.tar.gz
     sha256="$(sha256sum /tmp/go.tar.gz | awk '{print $1}')"
     if [ "$sha256" != "$expected" ]; then
         rm -f /tmp/go.tar.gz
@@ -78,16 +78,17 @@ install_pyenv() {
         return
     fi
     step "Install" "pyenv" "official pyenv.run install script"
-    curl -fsSL https://pyenv.run | bash
+    retry bash -c "curl -fsSL https://pyenv.run | bash"
 }
 
 main() {
     run_preflight
-    set_step_total 19
+    set_step_total 25
     install_apt_packages
     install_go
     install_rustup
     install_uutils
+    install_rust_cli_tools
     install_bob_and_nvim
     install_nvm_and_node "$NODE_VERSION"
     install_docker
@@ -95,6 +96,7 @@ main() {
     install_bun
     install_pnpm
     install_starship
+    install_copilot_cli
     install_carapace
     install_zsh_plugins
     install_tpm
