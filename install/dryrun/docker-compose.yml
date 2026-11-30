@@ -1,0 +1,10 @@
+services:
+  dryrun:
+    build:
+      context: ../../
+      dockerfile: install/dryrun/Dockerfile
+    container_name: dotfiles-dryrun
+    ports:
+      # Bind to localhost only — do not expose on 0.0.0.0.
+      - "127.0.0.1:2222:22"
+    restart: "no"

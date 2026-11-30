@@ -1,7 +1,0 @@
-procs:
-  artisan:
-    shell: "php artisan serve"
-  npm:
-    shell: "npm run dev"
-  storybook:
-    shell: "npm run dev:storybook"
