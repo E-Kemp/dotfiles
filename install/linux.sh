@@ -82,7 +82,7 @@ install_pyenv() {
 
 main() {
     run_preflight
-    set_step_total 26
+    set_step_total 27
     install_apt_packages
     install_go
     install_rustup
@@ -102,6 +102,7 @@ main() {
     install_tpm
     link_dotfiles
     set_default_shell
+    install_wsl_zsh_shim
     log "Done! Start a new terminal (or 'exec zsh') to pick up the new shell."
 }
 

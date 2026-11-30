@@ -287,6 +287,26 @@ set_default_shell() {
     chsh -s "$zsh_path" "$USER" || warn "chsh failed, set it manually with: chsh -s $zsh_path"
 }
 
+install_wsl_zsh_shim() {
+    if ! grep -qi microsoft /proc/version 2>/dev/null; then
+        skip "WSL zsh shim" "not running under WSL"
+        return
+    fi
+    local marker="# auto-exec zsh (WSL chsh workaround)"
+    if grep -qF "$marker" "$HOME/.bashrc" 2>/dev/null; then
+        skip "WSL zsh shim" "already present in .bashrc"
+        return
+    fi
+    step "Config" "WSL zsh shim" "exec zsh from .bashrc, since WSL doesn't always honor chsh"
+    cat >> "$HOME/.bashrc" <<EOF
+
+$marker
+if [ -t 1 ] && command -v zsh >/dev/null 2>&1 && [ -z "\$ZSH_VERSION" ]; then
+    exec zsh
+fi
+EOF
+}
+
 run_preflight() {
     "$INSTALL_DIR/check-versions.sh" || warn "Preflight check failed to fetch some versions (continuing)"
     if [ "${SKIP_PREFLIGHT_PROMPT:-0}" = "1" ] || [ ! -t 0 ]; then
