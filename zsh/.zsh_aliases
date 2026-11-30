@@ -1,5 +1,9 @@
 alias ssh="TERM=xterm-color ssh"
 
+# Re-fetches and re-runs the dotfiles install script (clones/updates
+# ~/.dotfiles, then runs install.sh for the current OS).
+alias dotfiles-update="curl -fsSL https://raw.githubusercontent.com/E-Kemp/dotfiles/main/install/bootstrap.sh | bash"
+
 # Generic tmux session launcher
 # Usage: _tmux_session <session-name> <project-dir>
 _tmux_session() {
