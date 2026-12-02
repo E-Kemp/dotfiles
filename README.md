@@ -23,6 +23,11 @@ cd ~/.dotfiles
 ./install.sh
 ```
 
+## Update
+
+Run `dotup` (alias in `zsh/.zsh_aliases`) to pull the latest dotfiles and
+re-run the installer.
+
 ## Tools and install methods
 
 Legend: 🐧 apt · 🍺 brew · 🦀 cargo · 🔗 official script/download · 🐙 git clone · ➖ n/a
