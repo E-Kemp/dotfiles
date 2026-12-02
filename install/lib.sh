@@ -206,6 +206,18 @@ install_tpm() {
     fi
 }
 
+install_caveman_skill() {
+    local dir="$HOME/.agents/vendor/caveman"
+    if [ ! -d "$dir" ]; then
+        step "Install" "caveman skill" "agent skill, cloned from GitHub"
+        mkdir -p "$HOME/.agents/vendor"
+        git clone --depth 1 https://github.com/JuliusBrussee/caveman "$dir"
+    else
+        step "Update" "caveman skill" "already installed, pulling latest"
+        git -C "$dir" pull --ff-only || warn "caveman pull failed (continuing)"
+    fi
+}
+
 install_zsh_plugins() {
     local plugins_dir="$HOME/.zsh/plugins"
     mkdir -p "$plugins_dir"

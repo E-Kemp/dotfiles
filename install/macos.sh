@@ -68,7 +68,7 @@ install_awscli_macos() {
 
 main() {
     run_preflight
-    set_step_total 26
+    set_step_total 27
     install_homebrew
     install_brew_packages
     install_rustup
@@ -86,6 +86,7 @@ main() {
     install_awscli_macos
     install_zsh_plugins
     install_tpm
+    install_caveman_skill
     link_dotfiles
     set_default_shell
     log "Done! Start a new terminal (or 'exec zsh') to pick up the new shell."

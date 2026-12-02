@@ -31,4 +31,5 @@ ln -sfn $PWD/zsh/.zshenv $HOME/.zshenv
 # agent skills
 mkdir -p $HOME/.agents/skills
 ln -sfn $PWD/skills/elliot-prefs $HOME/.agents/skills/elliot-prefs
+ln -sfn $HOME/.agents/vendor/caveman/skills/caveman $HOME/.agents/skills/caveman
 

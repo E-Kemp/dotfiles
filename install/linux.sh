@@ -82,7 +82,7 @@ install_pyenv() {
 
 main() {
     run_preflight
-    set_step_total 27
+    set_step_total 28
     install_apt_packages
     install_go
     install_rustup
@@ -100,6 +100,7 @@ main() {
     install_awscli
     install_zsh_plugins
     install_tpm
+    install_caveman_skill
     link_dotfiles
     set_default_shell
     install_wsl_zsh_shim

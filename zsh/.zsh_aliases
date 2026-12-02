@@ -22,3 +22,5 @@ _tmux_session() {
         tmux attach-session -t "$session"
     fi
 }
+
+alias dotup='git -C ~/.dotfiles pull --ff-only && ~/.dotfiles/install.sh'
