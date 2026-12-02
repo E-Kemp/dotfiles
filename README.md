@@ -27,7 +27,7 @@ cd ~/.dotfiles
 
 Legend: 🐧 apt · 🍺 brew · 🦀 cargo · 🔗 official script/download · 🐙 git clone · ➖ n/a
 
-Listed in installer order.
+Grouped by type.
 
 | Tool | Linux | macOS |
 |---|---|---|
@@ -41,22 +41,23 @@ Listed in installer order.
 | wget | 🐧 | ➖ |
 | unzip | 🐧 | ➖ |
 | build toolchain + pyenv build deps | 🐧 | 🍺 |
+| **Languages** | | |
 | [go](https://go.dev/dl/) | 🔗 sha256-verified tarball | 🍺 |
-| **Rust** | | |
 | [rustup/cargo](https://rustup.rs) | 🔗 | 🔗 |
+| [pyenv](https://github.com/pyenv/pyenv) | 🔗 | 🍺 |
+| [nvm](https://github.com/nvm-sh/nvm) + node | 🔗 | 🔗 |
+| [bun](https://bun.sh) | 🔗 | 🔗 |
+| [pnpm](https://pnpm.io) | 🔗 | 🔗 |
+| **Rust CLI tools** | | |
 | [uutils coreutils](https://github.com/uutils/coreutils) | 🦀 | 🦀 |
 | [ripgrep](https://github.com/BurntSushi/ripgrep) | 🦀 | 🦀 |
 | [fd](https://github.com/sharkdp/fd) | 🦀 | 🦀 |
 | [bat](https://github.com/sharkdp/bat) | 🦀 | 🦀 |
 | [eza](https://github.com/eza-community/eza) | 🦀 | 🦀 |
-| **Editor and runtimes** | | |
+| **Editor and containers** | | |
 | [bob](https://github.com/MordechaiHadad/bob) + neovim | 🦀 | 🦀 |
-| [nvm](https://github.com/nvm-sh/nvm) + node | 🔗 | 🔗 |
 | docker / [OrbStack](https://orbstack.dev) | 🐧 docker-ce (official apt repo) | 🍺 cask |
 | [Ghostty](https://ghostty.org) | ➖ | 🍺 cask |
-| [pyenv](https://github.com/pyenv/pyenv) | 🔗 | 🍺 |
-| [bun](https://bun.sh) | 🔗 | 🔗 |
-| [pnpm](https://pnpm.io) | 🔗 | 🔗 |
 | **CLI tools** | | |
 | [starship](https://starship.rs) | 🔗 | 🔗 |
 | [copilot cli](https://github.com/github/copilot-cli) | 🔗 | 🔗 |
