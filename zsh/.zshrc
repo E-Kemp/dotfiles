@@ -49,6 +49,7 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 
 source "$HOME/.zsh_aliases"
 [ -s "$HOME/.zsh_aliases.local" ] && source "$HOME/.zsh_aliases.local"
+for f in "$HOME/.dotfiles/private/"*.zsh(N); do source "$f"; done
 
 # pyenv
 export PYENV_ROOT="$HOME/.pyenv"
