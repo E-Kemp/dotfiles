@@ -1,6 +1,6 @@
 # dotfiles
 
-Personal zsh setup: starship, nvm/node, go, rustup/cargo, nvim (via bob),
+Personal zsh setup: starship, nvm/node, go, php/composer, rustup/cargo, nvim (via bob),
 tmux (+tpm), docker/orbstack, pyenv, bun, pnpm, uutils coreutils, carapace,
 zsh-autosuggestions, zsh-syntax-highlighting.
 
@@ -46,9 +46,11 @@ Grouped by type.
 | wget | 🐧 | ➖ |
 | unzip | 🐧 | ➖ |
 | build toolchain + pyenv build deps | 🐧 | 🍺 |
+| python3 pip + venv (for Mason python tools) | 🐧 | ➖ |
 | **Languages** | | |
 | [go](https://go.dev/dl/) | 🔗 sha256-verified tarball | 🍺 |
 | [rustup/cargo](https://rustup.rs) | 🔗 | 🔗 |
+| [php + composer](https://getcomposer.org) | 🐧 | 🍺 |
 | [pyenv](https://github.com/pyenv/pyenv) | 🔗 | 🍺 |
 | [nvm](https://github.com/nvm-sh/nvm) + node | 🔗 | 🔗 |
 | [bun](https://bun.sh) | 🔗 | 🔗 |

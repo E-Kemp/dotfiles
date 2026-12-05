@@ -23,4 +23,6 @@ _tmux_session() {
     fi
 }
 
+alias dotedit='_tmux_session dotfiles ~/.dotfiles'
+
 alias dotup='git -C ~/.dotfiles pull --ff-only && ~/.dotfiles/install.sh'

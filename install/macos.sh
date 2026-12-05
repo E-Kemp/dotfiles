@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Bootstraps a fresh macOS box with this zsh dotfiles setup:
-# zsh, starship, nvm+node, go, rustup+cargo, nvim (via bob), tmux (+tpm),
+# zsh, starship, nvm+node, go, php+composer, rustup+cargo, nvim (via bob), tmux (+tpm),
 # OrbStack (Docker-compatible), pyenv, bun, pnpm — then symlinks the dotfiles.
 set -euo pipefail
 
@@ -25,8 +25,8 @@ install_homebrew() {
 }
 
 install_brew_packages() {
-    step "Install" "brew base packages" "zsh, git, tmux, go, pyenv build deps"
-    brew install zsh git tmux go openssl readline sqlite3 xz zlib tcl-tk pyenv
+    step "Install" "brew base packages" "zsh, git, tmux, go, php + composer, pyenv build deps"
+    brew install zsh git tmux go php composer openssl readline sqlite3 xz zlib tcl-tk pyenv
 }
 
 install_orbstack() {

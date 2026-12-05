@@ -40,15 +40,12 @@ export PATH="$PATH:/usr/local/go/bin:$HOME/go/bin"
 export PATH="$PATH:$HOME/.local/bin"
 export PATH="$PATH:$HOME/.local/share/bob/nvim-bin"
 
-# bun completions
-[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
-
 # bun
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
-
-source "$HOME/.zsh_aliases"
-[ -s "$HOME/.zsh_aliases.local" ] && source "$HOME/.zsh_aliases.local"
+#
+# bun completions
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
 # pyenv
 export PYENV_ROOT="$HOME/.pyenv"
@@ -61,4 +58,8 @@ case ":$PATH:" in
   ":$PNPM_HOME/bin:"*) ;;
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
-# pnpm end
+
+# Aliases and local configs
+source "$HOME/.zsh_aliases"
+[ -s "$HOME/.zsh_aliases.local" ] && source "$HOME/.zsh_aliases.local"
+[ -s "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"

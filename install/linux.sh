@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Bootstraps a fresh Ubuntu/Debian box with this zsh dotfiles setup:
-# zsh, starship, nvm+node, go, rustup+cargo, nvim (via bob), tmux (+tpm),
+# zsh, starship, nvm+node, go, php+composer, rustup+cargo, nvim (via bob), tmux (+tpm),
 # docker, pyenv, bun, pnpm — then symlinks all the dotfiles into place.
 set -euo pipefail
 
@@ -11,12 +11,13 @@ source "$SCRIPT_DIR/lib.sh"
 NODE_VERSION="${NODE_VERSION:-26.13}"
 
 install_apt_packages() {
-    step "Install" "apt base packages" "zsh, git, build toolchain, tmux, pyenv build deps"
+    step "Install" "apt base packages" "zsh, git, build toolchain, tmux, php + composer, python3 pip+venv, pyenv build deps"
     sudo DEBIAN_FRONTEND=noninteractive apt-get update
     sudo DEBIAN_FRONTEND=noninteractive apt-get install -y \
         zsh git curl wget unzip ca-certificates gnupg jq \
         build-essential pkg-config libssl-dev \
-        tmux \
+        tmux php-cli php-mbstring php-xml php-curl php-zip composer \
+        python3-pip python3-venv \
         libbz2-dev libreadline-dev libsqlite3-dev libncurses5-dev \
         libffi-dev liblzma-dev tk-dev xz-utils zlib1g-dev
 }
